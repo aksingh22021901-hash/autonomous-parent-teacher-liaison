@@ -53,6 +53,7 @@
       body { background: #ffffff !important; color: #0f172a !important; }
       .glass-card { background: #ffffff !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; color: #0f172a !important; }
       #cResult, #cResult * { color: #0f172a !important; }
+      #pdfStudentHeader { background: #f8fafc !important; border: 1px solid #cbd5e1 !important; }
     }
   </style>
 </head>
@@ -171,13 +172,13 @@
       <div class="lg:col-span-7 glass-card p-6 sm:p-7 rounded-3xl min-h-[460px] flex flex-col">
         <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
           <h3 class="text-lg font-bold text-white">AI Diagnosis & Parenting Roadmap</h3>
-          <span class="text-xs text-amber-400 font-semibold">Gemini Intelligence</span>
+          <span class="text-xs text-amber-400 font-semibold">EduLiaison AI</span>
         </div>
 
         <div id="cEmpty" class="my-auto text-center py-12 px-4 space-y-3">
           <div class="w-14 h-14 mx-auto rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center text-2xl">🎓</div>
           <p class="text-sm font-semibold text-slate-300">Ready to Analyze Your Child's Performance</p>
-          <p class="text-xs text-slate-400 max-w-md mx-auto">Enter marks and habits on the left (or click <span class="text-amber-400">Fill Sample Child Data</span> above) to see what's right, what's wrong, and your 30-day action plan.</p>
+          <p class="text-xs text-slate-400 max-w-md mx-auto">Enter marks and habits on the left (or click <span class="text-amber-400">Fill Sample Child Data</span> above) to see strengths, risks, and a 30-day action plan.</p>
         </div>
 
         <div id="cLoading" class="hidden my-auto text-center py-16 space-y-3">
@@ -186,30 +187,40 @@
         </div>
 
         <div id="cResult" class="hidden space-y-4 text-sm">
+          <!-- Student Details Header (Shows in UI & PDF) -->
+          <div id="pdfStudentHeader" class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-1.5 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2">
+              <p class="text-sm font-extrabold text-white"><span id="rName"></span> <span id="rGrade" class="text-amber-400 font-semibold"></span></p>
+              <span id="rAtt" class="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 font-bold"></span>
+            </div>
+            <p class="text-slate-300"><strong class="text-white">Marks:</strong> <span id="rMarks"></span></p>
+            <p class="text-slate-300"><strong class="text-white">Habits & Remarks:</strong> <span id="rHabits"></span></p>
+          </div>
+
           <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 to-indigo-500/10 border border-amber-500/30">
             <span class="text-[11px] font-extrabold text-amber-400 uppercase tracking-wider">Overall Academic Verdict</span>
             <p id="gStatus" class="text-base font-bold text-white mt-1"></p>
-            <p id="gSavedId" class="text-xs text-slate-300 mt-1.5"></p>
+            <p id="gSavedId" class="no-print text-xs text-slate-300 mt-1.5"></p>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-4">
             <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25">
-              <p class="font-bold text-emerald-300 mb-2 flex items-center gap-1.5">✅ Kya Sahi Chal Raha Hai</p>
+              <p class="font-bold text-emerald-300 mb-2 flex items-center gap-1.5">✅ Key Strengths</p>
               <ul id="gRight" class="list-disc pl-4 space-y-1.5 text-xs text-emerald-100/90 leading-relaxed"></ul>
             </div>
             <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/25">
-              <p class="font-bold text-rose-300 mb-2 flex items-center gap-1.5">⚠️ Kya Galat / Risk Par Hai</p>
+              <p class="font-bold text-rose-300 mb-2 flex items-center gap-1.5">⚠️ Areas of Concern</p>
               <ul id="gWrong" class="list-disc pl-4 space-y-1.5 text-xs text-rose-100/90 leading-relaxed"></ul>
             </div>
           </div>
 
           <div class="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/25">
-            <p class="font-bold text-indigo-300 mb-2">🎯 Parents Ke Liye Action Plan (Next 30 Days)</p>
+            <p class="font-bold text-indigo-300 mb-2">🎯 30-Day Parent Action Plan</p>
             <ul id="gPlan" class="list-disc pl-4 space-y-1.5 text-xs text-indigo-100/90 leading-relaxed"></ul>
           </div>
 
           <div id="gTeacherBox" class="hidden p-4 rounded-2xl bg-white/5 border border-white/10">
-            <p class="font-bold text-amber-300 mb-2">🗣️ Class Teacher Se Kya Baat Karein</p>
+            <p class="font-bold text-amber-300 mb-2">🗣️ Discussion Points for Class Teacher</p>
             <ul id="gTeacher" class="list-disc pl-4 space-y-1.5 text-xs text-slate-300 leading-relaxed"></ul>
           </div>
 
@@ -258,7 +269,7 @@
 
         <div>
           <label class="text-xs font-semibold text-slate-300">Ask Any Question or Share Concern</label>
-          <textarea id="pMessage" rows="4" placeholder="e.g., Mere bacche ke Maths marks kaise improve honge? Ya attendance kam hai toh kya karein?" class="premium-input w-full mt-1.5 rounded-xl p-3 text-sm"></textarea>
+          <textarea id="pMessage" rows="4" placeholder="e.g., How can my child improve Maths marks? Or what should we do about low attendance?" class="premium-input w-full mt-1.5 rounded-xl p-3 text-sm"></textarea>
         </div>
 
         <div class="flex flex-wrap gap-2">
@@ -400,7 +411,14 @@
       } catch (e) {}
     }
 
-    function renderGuidanceCard(d) {
+    function renderGuidanceCard(d, payload) {
+      if (payload) {
+        rName.innerText = payload.name;
+        rGrade.innerText = `(${payload.grade})`;
+        rAtt.innerText = `Attendance: ${payload.attendance_pct}%`;
+        rMarks.innerText = payload.subjects_marks;
+        rHabits.innerText = payload.habits_and_remarks || 'N/A';
+      }
       gStatus.innerText = d.guidance.overall_status;
       gSavedId.innerText = `✓ Registered as ${d.student_id} — synced across Parent Portal & Teacher Broadcast.`;
       gRight.innerHTML = (d.guidance.what_is_right || []).map(i => `<li>${i}</li>`).join('');
@@ -416,12 +434,14 @@
     }
 
     function shareGuidanceOnWhatsApp() {
-      const name = cName.value.trim() || 'Student';
+      const name = rName.innerText || cName.value.trim() || 'Student';
+      const grade = rGrade.innerText || '';
+      const att = rAtt.innerText || '';
       const status = gStatus.innerText || '';
       const right = Array.from(gRight.querySelectorAll('li')).map(li => '• ' + li.innerText).join('\n');
       const wrong = Array.from(gWrong.querySelectorAll('li')).map(li => '• ' + li.innerText).join('\n');
       const plan = Array.from(gPlan.querySelectorAll('li')).map(li => '• ' + li.innerText).join('\n');
-      const text = `*EduLiaison AI — Academic Report (${name})*\n\n*Verdict:* ${status}\n\n✅ *Strengths:*\n${right}\n\n⚠️ *Needs Attention:*\n${wrong}\n\n🎯 *30-Day Action Plan:*\n${plan}`;
+      const text = `*EduLiaison AI — Academic Report*\n*Student:* ${name} ${grade}\n*${att}*\n\n*Verdict:* ${status}\n\n✅ *Key Strengths:*\n${right}\n\n⚠️ *Areas of Concern:*\n${wrong}\n\n🎯 *30-Day Parent Action Plan:*\n${plan}`;
       window.open(`https://wa.me/?text=${encodeURIComponent(text.slice(0, 1800))}`, '_blank');
     }
 
@@ -448,7 +468,7 @@
         const r = await fetch('/analyze-child', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) });
         const d = await r.json();
         if (!r.ok) throw new Error(d.detail || 'Error');
-        renderGuidanceCard(d);
+        renderGuidanceCard(d, payload);
         await loadStudents(d.student_id);
         loadMetrics();
       } catch (e) { cLoading.classList.add('hidden'); alert(e.message); }
@@ -468,7 +488,7 @@
         const r = await fetch('/analyze-child', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) });
         const d = await r.json();
         if (!r.ok) throw new Error(d.detail || 'Error');
-        renderGuidanceCard(d);
+        renderGuidanceCard(d, payload);
         await loadStudents(d.student_id);
         loadMetrics();
       } catch (e) { cLoading.classList.add('hidden'); alert(e.message); }
