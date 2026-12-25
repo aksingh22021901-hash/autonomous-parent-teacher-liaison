@@ -67,20 +67,20 @@ def generate_liaison_reply(student_data: dict, parent_msg: str, action_taken: st
     Parent Message: "{parent_msg}"
     System Decision: {action_taken}
 
-    Write a clear, polite, factual response to the parent based ONLY on the student info provided. Do not hallucinate data.
+    Write a clear, polite, factual response to the parent strictly in professional English based ONLY on the student info provided. Do not hallucinate data and do not use Hindi or Hinglish.
     """
     response = _call_with_retry(prompt=prompt)
     return response.text.strip()
 
 def generate_parent_guidance(child_data: dict) -> dict:
-    prompt = f"""You are an expert Indian school academic counselor and child mentor.
-Analyze this child's academic & behavioral details and guide the parents clearly in simple, warm Hinglish/English:
+    prompt = f"""You are an expert school academic counselor and child mentor.
+Analyze this child's academic & behavioral details and guide the parents strictly in clear, warm, professional English (do NOT use Hindi or Hinglish):
 {json.dumps(child_data)}
 Return ONLY valid JSON with exact keys:
-- "overall_status": short verdict (e.g., "Good Progress with Minor Focus Needed" or "Needs Immediate Attention")
-- "what_is_right": list of 3 specific strengths / good habits
-- "what_is_wrong": list of 3 specific academic risks, weak areas, or bad habits
-- "parent_action_plan": list of 3 practical daily steps parents should take at home
-- "teacher_discussion_points": list of 2 questions parents should ask the class teacher"""
+- "overall_status": short verdict in English (e.g., "Good Progress with Minor Focus Needed" or "Needs Immediate Attention")
+- "what_is_right": list of 3 specific strengths / good habits in English
+- "what_is_wrong": list of 3 specific academic risks, weak areas, or bad habits in English
+- "parent_action_plan": list of 3 practical daily steps parents should take at home in English
+- "teacher_discussion_points": list of 2 questions parents should ask the class teacher in English"""
     res = _call_with_retry(prompt=prompt, config={"response_mime_type": "application/json"})
     return json.loads(res.text)
