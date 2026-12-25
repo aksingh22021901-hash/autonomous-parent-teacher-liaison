@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>EduLiaison AI — Executive Parent-Teacher & Academic Intelligence</title>
-  <link rel="manifest" href="/static/manifest.json" />`n  <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -47,6 +48,12 @@
       transform: translateY(-1px);
       box-shadow: 0 14px 30px -5px rgba(245, 158, 11, 0.5);
     }
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .glass-card { background: #ffffff !important; border: 1px solid #cbd5e1 !important; box-shadow: none !important; color: #0f172a !important; }
+      #cResult, #cResult * { color: #0f172a !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen selection:bg-amber-500/30 selection:text-amber-200">
@@ -69,8 +76,13 @@
         <button id="installBtn" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 border border-white/10 text-amber-300 transition">
           ⬇ Install App
         </button>
-        <a href="/docs" target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 transition">
-          API Docs ↗
+        <a
+          href="https://wa.me/919341492407?text=Hi%20Alok%2C%20I%20saw%20EduLiaison%20AI%20and%20want%20a%20free%20demo%20for%20my%20coaching%2Fschool."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-600 text-slate-950 shadow-lg shadow-emerald-500/20 transition"
+        >
+          💬 Get for Your Institute
         </a>
       </div>
     </div>
@@ -78,7 +90,7 @@
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
     <!-- Hero Banner -->
-    <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
+    <div class="no-print glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
       <div class="space-y-2 max-w-2xl">
         <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-amber-400">AI-Powered Student Mentorship</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Understand Your Child's True Academic Potential</h2>
@@ -89,8 +101,8 @@
       </button>
     </div>
 
-    <!-- Live Metrics Grid -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+    <!-- Live Metrics Grid (Auto-shows once interactions > 0) -->
+    <div id="metricsBar" class="hidden no-print grid grid-cols-2 md:grid-cols-4 gap-4">
       <div class="glass-card p-5 rounded-2xl">
         <p class="text-[11px] text-slate-400 font-bold uppercase tracking-wider">Total Interactions</p>
         <p id="mTotal" class="text-3xl font-extrabold text-white mt-1.5">0</p>
@@ -110,7 +122,7 @@
     </div>
 
     <!-- Segmented Navigation Tabs -->
-    <div class="inline-flex p-1.5 rounded-2xl bg-slate-900/90 border border-white/10 gap-1 flex-wrap">
+    <div class="no-print inline-flex p-1.5 rounded-2xl bg-slate-900/90 border border-white/10 gap-1 flex-wrap">
       <button onclick="switchTab('analyze')" id="tabAnalyze" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 shadow">
         🎯 Analyze My Child
       </button>
@@ -124,7 +136,7 @@
 
     <!-- TAB 1: ANALYZE CHILD -->
     <div id="panelAnalyze" class="grid lg:grid-cols-12 gap-6 items-start">
-      <div class="lg:col-span-5 glass-card p-6 sm:p-7 rounded-3xl space-y-4">
+      <div class="no-print lg:col-span-5 glass-card p-6 sm:p-7 rounded-3xl space-y-4">
         <div class="flex items-center justify-between">
           <h3 class="text-lg font-bold text-white">Student Academic Profile</h3>
           <span class="text-[11px] text-amber-400 font-semibold">Auto-Saves to All Portals</span>
@@ -199,6 +211,16 @@
           <div id="gTeacherBox" class="hidden p-4 rounded-2xl bg-white/5 border border-white/10">
             <p class="font-bold text-amber-300 mb-2">🗣️ Class Teacher Se Kya Baat Karein</p>
             <ul id="gTeacher" class="list-disc pl-4 space-y-1.5 text-xs text-slate-300 leading-relaxed"></ul>
+          </div>
+
+          <!-- Report Action Buttons -->
+          <div class="no-print pt-3 border-t border-white/10 flex flex-wrap gap-3">
+            <button onclick="shareGuidanceOnWhatsApp()" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-bold transition">
+              📲 Share on WhatsApp
+            </button>
+            <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-bold transition">
+              📄 Save as PDF
+            </button>
           </div>
         </div>
       </div>
@@ -308,9 +330,14 @@
         <h3 class="text-lg font-bold text-white border-b border-white/10 pb-4 mb-5">Dispatched Parent Communication</h3>
         <div id="tEmpty" class="my-auto text-center py-12 text-xs text-slate-400">Select a student (or click <span class="text-amber-300 font-semibold">+ Add Student</span>) and enter your classroom observation to generate a parent report.</div>
         <div id="tLoading" class="hidden my-auto text-center py-12 text-sm text-amber-300 font-semibold">Drafting professional parent update...</div>
-        <div id="tResult" class="hidden p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-sm space-y-2">
+        <div id="tResult" class="hidden p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-sm space-y-3">
           <p id="tRecipient" class="font-bold text-emerald-300"></p>
           <p id="tMsg" class="text-emerald-100/90 text-xs leading-relaxed whitespace-pre-line"></p>
+          <div class="pt-2">
+            <button onclick="shareBroadcastOnWhatsApp()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 text-xs font-bold transition">
+              📲 Send to Parent on WhatsApp
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -363,10 +390,13 @@
       try {
         const r = await fetch('/metrics');
         const d = await r.json();
-        mTotal.innerText = d.total_interactions;
-        mAuto.innerText = d.automation_rate_percent + '%';
-        mConf.innerText = d.avg_nlp_confidence_accuracy;
-        mLatency.innerText = d.avg_communication_timeliness_ms + ' ms';
+        if (d.total_interactions > 0) {
+          metricsBar.classList.remove('hidden');
+          mTotal.innerText = d.total_interactions;
+          mAuto.innerText = d.automation_rate_percent + '%';
+          mConf.innerText = d.avg_nlp_confidence_accuracy;
+          mLatency.innerText = d.avg_communication_timeliness_ms + ' ms';
+        }
       } catch (e) {}
     }
 
@@ -383,6 +413,22 @@
       cEmpty.classList.add('hidden');
       cLoading.classList.add('hidden');
       cResult.classList.remove('hidden');
+    }
+
+    function shareGuidanceOnWhatsApp() {
+      const name = cName.value.trim() || 'Student';
+      const status = gStatus.innerText || '';
+      const right = Array.from(gRight.querySelectorAll('li')).map(li => '• ' + li.innerText).join('\n');
+      const wrong = Array.from(gWrong.querySelectorAll('li')).map(li => '• ' + li.innerText).join('\n');
+      const plan = Array.from(gPlan.querySelectorAll('li')).map(li => '• ' + li.innerText).join('\n');
+      const text = `*EduLiaison AI — Academic Report (${name})*\n\n*Verdict:* ${status}\n\n✅ *Strengths:*\n${right}\n\n⚠️ *Needs Attention:*\n${wrong}\n\n🎯 *30-Day Action Plan:*\n${plan}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text.slice(0, 1800))}`, '_blank');
+    }
+
+    function shareBroadcastOnWhatsApp() {
+      const msg = tMsg.innerText || '';
+      if (!msg) return;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg.slice(0, 1800))}`, '_blank');
     }
 
     async function quickRegisterChild(prefix) {
@@ -404,6 +450,7 @@
         if (!r.ok) throw new Error(d.detail || 'Error');
         renderGuidanceCard(d);
         await loadStudents(d.student_id);
+        loadMetrics();
       } catch (e) { cLoading.classList.add('hidden'); alert(e.message); }
     }
 
@@ -423,6 +470,7 @@
         if (!r.ok) throw new Error(d.detail || 'Error');
         renderGuidanceCard(d);
         await loadStudents(d.student_id);
+        loadMetrics();
       } catch (e) { cLoading.classList.add('hidden'); alert(e.message); }
     }
 
@@ -473,4 +521,3 @@
   </script>
 </body>
 </html>
-
